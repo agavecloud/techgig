@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agave TechGig — Elite LATAM Tech Talent, By Invitation Only</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<!-- ══════════════════════════ AUTH WALL ══════════════════════════ -->
+<div id="authWall" class="auth-wall">
+
+  <!-- Brand Panel -->
+  <div class="auth-brand-panel">
+    <div style="position:relative;z-index:2">
+      <div class="brand-logo-lg">Agave TechGig</div>
+      <div class="brand-sub">By Invitation Only · LATAM Elite Tech</div>
+      <div class="brand-pitch">
+        We don't just connect talent with projects.<br>
+        We curate, qualify, and champion the best Salesforce, AWS, AI/ML, and Data Engineering specialists in Latin America — then match them with companies who deserve them.
+      </div>
+      <div class="brand-pillars">
+        <div class="brand-pillar"><div class="bp-icon">🛡️</div><div><strong>Invitation-only membership</strong> — every consultant is personally vetted</div></div>
+        <div class="brand-pillar"><div class="bp-icon">🎯</div><div><strong>Pre-negotiated premium rates</strong> — best-in-market, guaranteed</div></div>
+        <div class="brand-pillar"><div class="bp-icon">✅</div><div><strong>English proficiency + technical validation</strong> — zero surprises</div></div>
+        <div class="brand-pillar"><div class="bp-icon">🌎</div><div><strong>LATAM talent, global reach</strong> — 32 countries, any timezone</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form Panel -->
+  <div class="auth-form-panel">
+    <div class="auth-box">
+      <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:1.5rem">
+        <span style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:800;color:var(--p700)">Agave TechGig</span>
+        <span style="font-size:.58rem;font-weight:700;color:var(--gold);background:var(--gold-l);border:1px solid rgba(180,83,9,.18);padding:.1rem .45rem;border-radius:20px;letter-spacing:.06em;text-transform:uppercase">Exclusive</span>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="atLogin" onclick="switchAuth('login')">Sign In</button>
+        <button class="auth-tab" id="atReg" onclick="switchAuth('register')">Request Access</button>
+      </div>
+
+      <!-- LOGIN -->
+      <div id="loginForm">
+        <div class="fg"><label>Email</label><input class="fc" id="loginEmail" type="email" placeholder="your@email.com"></div>
+        <div class="fg"><label>Password</label><input class="fc" id="loginPass" type="password" placeholder="••••••••"></div>
+        <div id="loginError" class="form-error" style="display:none"></div>
+        <button class="btn btn-primary btn-full btn-lg" onclick="doLogin()">Sign In →</button>
+        <div class="auth-demo-row">
+          <span>Demo accounts:</span>
+          <button class="btn btn-sm btn-secondary" onclick="demoLogin('freelancer')">👤 Consultant Demo</button>
+          <button class="btn btn-sm btn-secondary" onclick="demoLogin('client')">🏢 Company Demo</button>
+        </div>
+      </div>
+
+      <!-- REGISTER -->
+      <div id="registerForm" style="display:none">
+        <div class="invitation-gate">
+          <div class="invitation-gate-icon">🔐</div>
+          <div class="invitation-gate-title">By Invitation Only</div>
+          <div class="invitation-gate-text">Agave TechGig is an exclusive platform. Enter your invitation code below, or request access and our team will reach out within 48 hours.</div>
+        </div>
+
+        <div class="role-pick">
+          <button class="role-btn active" id="roleF" onclick="pickRole('freelancer')">
+            <span class="role-icon">👤</span><strong>I'm a Consultant</strong><small>Find elite projects</small>
+          </button>
+          <button class="role-btn" id="roleC" onclick="pickRole('client')">
+            <span class="role-icon">🏢</span><strong>I'm a Company</strong><small>Hire vetted talent</small>
+          </button>
+        </div>
+
+        <div class="fg">
+          <label>Invitation Code</label>
+          <input class="fc" id="regInvCode" placeholder="Enter your invitation code (or leave blank to request access)">
+          <div class="form-hint">Don't have a code? Submit the form and we'll contact you.</div>
+        </div>
+
+        <div class="form-row">
+          <div class="fg"><label>First Name</label><input class="fc" id="regFirst" placeholder="Ana"></div>
+          <div class="fg"><label>Last Name</label><input class="fc" id="regLast" placeholder="García"></div>
+        </div>
+        <div id="companyField" style="display:none">
+          <div class="fg"><label>Company Name</label><input class="fc" id="regCompany" placeholder="Acme Corp"></div>
+        </div>
+        <div class="fg"><label>Email</label><input class="fc" id="regEmail" type="email" placeholder="ana@company.com"></div>
+        <div class="fg"><label>Country</label>
+          <select class="fc" id="regCountry">
+            <option value="">Select country…</option>
+            <option>🇲🇽 México</option><option>🇨🇴 Colombia</option><option>🇦🇷 Argentina</option>
+            <option>🇧🇷 Brasil</option><option>🇨🇱 Chile</option><option>🇵🇪 Perú</option>
+            <option>🇺🇾 Uruguay</option><option>🇪🇨 Ecuador</option><option>🇺🇸 United States</option>
+            <option>🇪🇸 España</option><option>Other</option>
+          </select>
+        </div>
+        <div id="freelancerExtras">
+          <div class="fg"><label>Primary Specialization</label>
+            <select class="fc" id="regSpec">
+              <option value="">Select…</option>
+              <option>Salesforce Developer</option><option>Salesforce Architect / CTA</option>
+              <option>AWS Solutions Architect</option><option>AWS Data Engineer</option>
+              <option>AI / ML Engineer</option><option>Data Engineer</option>
+              <option>Full-Stack Developer</option><option>DevOps / Cloud Engineer</option>
+            </select>
+          </div>
+          <div class="fg"><label>Expected Hourly Rate (USD)</label><input class="fc" id="regRate" type="number" placeholder="120"></div>
+          <div class="fg"><label>LinkedIn Profile URL</label><input class="fc" id="regLinkedIn" placeholder="https://linkedin.com/in/yourname"></div>
+        </div>
+        <div class="fg"><label>Password</label><input class="fc" id="regPass" type="password" placeholder="Min. 8 characters"></div>
+        <div id="regError" class="form-error" style="display:none"></div>
+        <button class="btn btn-primary btn-full btn-lg" onclick="doRegister()" id="regSubmitBtn">Request Access</button>
+        <p style="font-size:.73rem;color:var(--muted);text-align:center;margin-top:.875rem;line-height:1.6">After submitting, our team will review your profile and contact you within 48 hours to schedule a qualification interview.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ APP SHELL ══════════════════════════ -->
+<div id="appShell" style="display:none">
+
+  <nav id="mainNav">
+    <div style="display:flex;align-items:center;gap:1.5rem">
+      <div class="nav-logo" onclick="showPage('home')">
+        <span class="nav-logo-text">Agave TechGig</span>
+        <span class="nav-logo-badge">Exclusive</span>
+      </div>
+      <div class="nav-links" id="navLinks"></div>
+    </div>
+    <div class="nav-right">
+      <div class="lang-tog">
+        <button class="active" id="lEN" onclick="setLang('en')">EN</button>
+        <button id="lES" onclick="setLang('es')">ES</button>
+      </div>
+      <div class="nav-notif" id="navNotif" onclick="showPage('messages')" title="Messages">
+        <span>💬</span><span class="notif-badge" id="notifBadge" style="display:none">1</span>
+      </div>
+      <div class="nav-avatar" id="navAvatar" onclick="showPage('profile')"></div>
+      <button class="btn btn-sm btn-ghost" onclick="doLogout()">Sign out</button>
+    </div>
+  </nav>
+
+  <!-- ════════ HOME PAGE ════════ -->
+  <div class="page" id="homePage">
+
+    <section class="hero">
+      <div class="hero-deco"></div><div class="hero-deco2"></div>
+      <div class="container">
+        <div class="hero-eyebrow">🌵 Exclusive · Invitation Only · LATAM's Premier Tech Network</div>
+        <h1 id="heroH1"><em>Elite Tech Talent,</em><br>Curated for the World</h1>
+        <p class="hero-sub" id="heroP">Salesforce · AWS · AI/ML · Data Engineering<br>Every consultant is personally qualified. Every project is a perfect match.</p>
+        <div class="hero-actions" id="heroCTAs"></div>
+        <div class="hero-stats">
+          <div class="hstat"><span class="hstat-n">4,200+</span><span class="hstat-l" id="hs1">Vetted Experts</span></div>
+          <div class="hstat"><span class="hstat-n">890+</span><span class="hstat-l" id="hs2">Active Projects</span></div>
+          <div class="hstat"><span class="hstat-n">32</span><span class="hstat-l" id="hs3">Countries</span></div>
+          <div class="hstat"><span class="hstat-n">$8.2M</span><span class="hstat-l" id="hs4">Placed</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS SECTION -->
+    <section class="process-section">
+      <div class="container">
+        <div style="text-align:center;margin-bottom:.5rem"><div class="section-label">How It Works</div></div>
+        <h2 style="text-align:center;font-size:1.6rem" id="processTitle">The Agave Standard</h2>
+        <p style="text-align:center;color:var(--muted);font-size:.88rem;max-width:540px;margin:.5rem auto 0" id="processSubtitle">A rigorous qualification process ensures every consultant on our platform is ready to deliver from day one.</p>
+        <div class="process-steps" id="processSteps">
+          <div class="process-step">
+            <div class="ps-num">1</div>
+            <div class="ps-title" id="ps1t">Apply & Get Invited</div>
+            <div class="ps-desc" id="ps1d">Consultants apply or receive an invitation. Our team reviews every profile before granting access.</div>
+          </div>
+          <div class="process-step">
+            <div class="ps-num active">2</div>
+            <div class="ps-title" id="ps2t">Qualification Interview</div>
+            <div class="ps-desc" id="ps2d">We personally meet every candidate to validate English proficiency, technical depth, and real-world experience.</div>
+          </div>
+          <div class="process-step">
+            <div class="ps-num">3</div>
+            <div class="ps-title" id="ps3t">Rate Negotiation</div>
+            <div class="ps-desc" id="ps3d">We negotiate pre-rated, best-in-market hourly rates on your behalf. You focus on the work, we handle the business.</div>
+          </div>
+          <div class="process-step">
+            <div class="ps-num">4</div>
+            <div class="ps-title" id="ps4t">Match & Deploy</div>
+            <div class="ps-desc" id="ps4d">AI-powered matching connects qualified consultants with the right projects. Start within days, not weeks.</div>
+          </div>
+          <div class="process-step">
+            <div class="ps-num">5</div>
+            <div class="ps-title" id="ps5t">Ongoing Support</div>
+            <div class="ps-desc" id="ps5d">We stay involved throughout the engagement. Performance tracking, dispute resolution, and renewal support included.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VALUE PROPOSITIONS -->
+    <section class="value-section">
+      <div class="container">
+        <div style="text-align:center;margin-bottom:.5rem"><div class="section-label">Why Agave TechGig</div></div>
+        <h2 style="text-align:center;font-size:1.6rem;margin-bottom:.5rem" id="valueTitle">A Win-Win for Everyone</h2>
+        <p style="text-align:center;color:var(--muted);font-size:.88rem;max-width:500px;margin:0 auto 2rem" id="valueSub">We earn when you succeed. A transparent percentage of every placed contract — no hidden fees, no surprises.</p>
+        <div class="value-grid">
+          <!-- For Consultants -->
+          <div class="value-card">
+            <div class="value-card-icon vc-p">👤</div>
+            <h3 id="vcTitle1">For Consultants</h3>
+            <p id="vcDesc1">Stop racing to the bottom on rate. Agave TechGig negotiates pre-rated, premium contracts so you can focus on what you do best.</p>
+            <ul class="value-list" id="vcList1">
+              <li>Invitation-only membership — be part of an elite network</li>
+              <li>Pre-negotiated, best-in-market hourly rates</li>
+              <li>Personal qualification builds your credibility</li>
+              <li>AI matching surfaces the best projects for your skills</li>
+              <li>AI-powered proposal polisher for winning bids</li>
+              <li>Ongoing career support and LinkedIn profile review</li>
+            </ul>
+          </div>
+          <!-- For Companies -->
+          <div class="value-card">
+            <div class="value-card-icon vc-g">🏢</div>
+            <h3 id="vcTitle2">For Companies</h3>
+            <p id="vcDesc2">Skip the endless screening. Every consultant on our platform has passed our rigorous qualification — English, technical, and experience validation.</p>
+            <ul class="value-list" id="vcList2">
+              <li>Guaranteed qualified, interview-ready consultants</li>
+              <li>Exclusive access to our internal talent pool</li>
+              <li>Post projects to pre-vetted LATAM specialists</li>
+              <li>AI Talent Finder matches your exact requirements</li>
+              <li>Transparent contract pricing — we take a % of placement</li>
+              <li>Post-placement support and performance tracking</li>
+            </ul>
+          </div>
+          <!-- Business Model -->
+          <div class="value-card" style="grid-column:1/-1">
+            <div style="display:flex;align-items:flex-start;gap:1.5rem;flex-wrap:wrap">
+              <div style="flex:1;min-width:260px">
+                <div class="value-card-icon vc-t">💼</div>
+                <h3 id="vcTitle3">Our Business Model — Aligned Incentives</h3>
+                <p id="vcDesc3" style="margin-bottom:.875rem">We succeed when you do. Agave TechGig earns a placement fee as a percentage of the total contract value — charged to the client, transparent to both parties.</p>
+                <ul class="value-list" id="vcList3">
+                  <li>Typical placement fee: 12–18% of contract value</li>
+                  <li>Consultants receive their full negotiated rate</li>
+                  <li>No subscription fees — pay only when you hire</li>
+                  <li>Volume discounts for companies with recurring needs</li>
+                  <li>Dedicated account manager for enterprise clients</li>
+                </ul>
+              </div>
+              <div style="flex:1;min-width:260px">
+                <div style="background:linear-gradient(135deg,var(--p700),var(--p900));color:#fff;border-radius:16px;padding:1.75rem;text-align:center">
+                  <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;color:rgba(255,255,255,.6);text-transform:uppercase;margin-bottom:.5rem">Typical Project</div>
+                  <div style="font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:800;color:#fff">$50K</div>
+                  <div style="font-size:.8rem;color:rgba(255,255,255,.6);margin-bottom:1.25rem">3-month engagement</div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.75rem">
+                    <div style="background:rgba(255,255,255,.1);border-radius:10px;padding:.75rem">
+                      <div style="font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:800">$43K</div>
+                      <div style="font-size:.68rem;color:rgba(255,255,255,.6);margin-top:.15rem">Consultant earns</div>
+                    </div>
+                    <div style="background:rgba(255,255,255,.1);border-radius:10px;padding:.75rem">
+                      <div style="font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:800">15%</div>
+                      <div style="font-size:.68rem;color:rgba(255,255,255,.6);margin-top:.15rem">Agave fee</div>
+                    </div>
+                    <div style="background:rgba(255,255,255,.1);border-radius:10px;padding:.75rem">
+                      <div style="font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:800">$7.5K</div>
+                      <div style="font-size:.68rem;color:rgba(255,255,255,.6);margin-top:.15rem">Our revenue</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- SEARCH -->
+      <div class="search-bar">
+        <input id="srchQ" class="fc srch-input" placeholder="Search skills, projects, certifications…">
+        <select id="srchCat" class="fc srch-select">
+          <option value="">All Categories</option>
+          <option value="salesforce">Salesforce</option><option value="aws">AWS / Cloud</option>
+          <option value="ai">AI / ML</option><option value="data">Data Engineering</option>
+          <option value="fullstack">Full-Stack</option><option value="devops">DevOps</option>
+        </select>
+        <select id="srchType" class="fc srch-select">
+          <option value="">Projects & Talent</option>
+          <option value="projects">Projects only</option><option value="talent">Talent only</option>
+        </select>
+        <button class="btn btn-primary btn-md" onclick="doSearch()">Search</button>
+      </div>
+
+      <!-- AI BANNER -->
+      <div class="ai-banner" id="aiBanner">
+        <div class="ai-banner-left">
+          <div class="ai-pulse"></div>
+          <div>
+            <div class="ai-banner-title">✦ Claude AI Smart Matching</div>
+            <div class="ai-banner-sub" id="aiBannerSub">Let AI surface the best projects based on your verified skills &amp; certifications</div>
+          </div>
+        </div>
+        <button class="btn btn-ai btn-md" id="aiMatchBtn" onclick="runAIMatch()">Find My Best Matches</button>
+      </div>
+      <div id="aiMatchResults"></div>
+
+      <!-- PROJECTS -->
+      <div class="section-hdr">
+        <div><div class="section-label">Open Roles</div><h2 id="featProjH">Featured Projects</h2></div>
+        <div class="filter-pills" id="projFilters">
+          <button class="fpill active" onclick="filterProjects(this,'all')">All</button>
+          <button class="fpill" onclick="filterProjects(this,'salesforce')">Salesforce</button>
+          <button class="fpill" onclick="filterProjects(this,'aws')">AWS</button>
+          <button class="fpill" onclick="filterProjects(this,'ai')">AI / ML</button>
+          <button class="fpill" onclick="filterProjects(this,'data')">Data Eng</button>
+          <button class="fpill" onclick="filterProjects(this,'fullstack')">Full-Stack</button>
+        </div>
+      </div>
+      <div class="grid-2" id="homeProjectGrid"></div>
+      <div style="text-align:center;margin:1rem 0"><button class="btn btn-outline btn-md" id="loadMoreProj" onclick="loadMoreProjects()" style="display:none">Load more</button></div>
+
+      <!-- TALENT -->
+      <div class="section-hdr" style="margin-top:2.5rem">
+        <div><div class="section-label">Qualified Consultants</div><h2 id="topTalentH">Top Talent</h2></div>
+        <button class="btn btn-sm btn-ghost" onclick="showPage('talent')">View all →</button>
+      </div>
+      <div class="grid-3" id="homeTalentGrid"></div>
+      <div style="height:2rem"></div>
+    </div>
+  </div>
+
+  <!-- ════════ PROJECTS PAGE ════════ -->
+  <div class="page" id="projectsPage" style="display:none">
+    <div class="page-header">
+      <div class="container">
+        <div class="section-label">Open to Qualified Consultants</div>
+        <h1 id="projPageH">Browse Projects</h1>
+        <p id="projPageSub">All projects posted by verified companies — exclusive to Agave TechGig members</p>
+      </div>
+    </div>
+    <div class="container">
+      <div class="filter-bar">
+        <div class="filter-pills" id="projPageFilters">
+          <button class="fpill active" onclick="filterPageProjects(this,'all')">All</button>
+          <button class="fpill" onclick="filterPageProjects(this,'salesforce')">Salesforce</button>
+          <button class="fpill" onclick="filterPageProjects(this,'aws')">AWS</button>
+          <button class="fpill" onclick="filterPageProjects(this,'ai')">AI / ML</button>
+          <button class="fpill" onclick="filterPageProjects(this,'data')">Data Eng</button>
+          <button class="fpill" onclick="filterPageProjects(this,'fullstack')">Full-Stack</button>
+          <button class="fpill" onclick="filterPageProjects(this,'devops')">DevOps</button>
+        </div>
+        <div style="display:flex;gap:.5rem;align-items:center">
+          <select class="fc" id="projSort" onchange="renderPageProjects()" style="width:auto;padding:.38rem .75rem;font-size:.8rem">
+            <option value="newest">Newest</option><option value="budget_high">Highest budget</option>
+            <option value="budget_low">Lowest budget</option><option value="bids_low">Fewest bids</option>
+          </select>
+          <button class="btn btn-ai btn-sm" onclick="runAIProjectRec()">✦ AI Picks for Me</button>
+        </div>
+      </div>
+      <div id="aiProjRecResults"></div>
+      <div class="grid-2" id="pageProjectGrid"></div>
+    </div>
+  </div>
+
+  <!-- ════════ TALENT PAGE ════════ -->
+  <div class="page" id="talentPage" style="display:none">
+    <div class="page-header">
+      <div class="container">
+        <div class="section-label">Every Consultant is Personally Vetted</div>
+        <h1 id="talentPageH">Qualified Consultants</h1>
+        <p id="talentPageSub">All have passed our English proficiency, technical, and experience validation</p>
+      </div>
+    </div>
+    <div class="container">
+      <div class="filter-bar">
+        <div class="filter-pills" id="talentFilters">
+          <button class="fpill active" onclick="filterTalent(this,'all')">All</button>
+          <button class="fpill" onclick="filterTalent(this,'salesforce')">Salesforce</button>
+          <button class="fpill" onclick="filterTalent(this,'aws')">AWS</button>
+          <button class="fpill" onclick="filterTalent(this,'ai')">AI / ML</button>
+          <button class="fpill" onclick="filterTalent(this,'data')">Data Eng</button>
+          <button class="fpill" onclick="filterTalent(this,'fullstack')">Full-Stack</button>
+          <button class="fpill" onclick="filterTalent(this,'devops')">DevOps</button>
+        </div>
+        <div style="display:flex;gap:.5rem;align-items:center">
+          <select class="fc" id="talentSort" onchange="renderTalentPage()" style="width:auto;padding:.38rem .75rem;font-size:.8rem">
+            <option value="rating">Top rated</option><option value="rate_low">Lowest rate</option>
+            <option value="rate_high">Highest rate</option><option value="jobs">Most jobs</option>
+          </select>
+          <div id="clientTalentFinder" style="display:none">
+            <button class="btn btn-ai btn-sm" onclick="showTalentFinder()">✦ AI Talent Finder</button>
+          </div>
+        </div>
+      </div>
+      <div id="aiTalentFinderArea"></div>
+      <div class="grid-3" id="pageTalentGrid"></div>
+    </div>
+  </div>
+
+  <!-- ════════ PROFILE PAGE ════════ -->
+  <div class="page" id="profilePage" style="display:none">
+    <div class="container" style="padding-top:1.5rem">
+
+      <!-- FREELANCER PROFILE -->
+      <div id="freelancerProfile">
+        <div class="profile-header-card">
+          <div class="profile-av-wrap">
+            <div class="avatar-xl" id="profAvatarXL" style="background:linear-gradient(135deg,var(--p500),var(--p800))"></div>
+            <div class="avail-badge" id="availBadge">● Available</div>
+          </div>
+          <div class="profile-info">
+            <div class="qualified-seal" id="qualSeal">🏅 Agave Qualified Consultant</div>
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+              <div>
+                <h1 id="profName" style="font-size:1.65rem;margin-bottom:.2rem"></h1>
+                <p id="profTitle" style="color:var(--muted);margin-bottom:.5rem"></p>
+                <div class="tags" id="profMetaTags"></div>
+              </div>
+              <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+                <button class="btn btn-sm btn-outline" onclick="showModal('editProfileModal')">✏️ Edit Profile</button>
+                <button class="btn btn-sm btn-ai" onclick="runAIProfileReview()">✦ AI Review</button>
+              </div>
+            </div>
+            <div class="prof-kpis" id="profKPIs"></div>
+          </div>
+        </div>
+
+        <!-- QUALIFICATION STATUS -->
+        <div id="qualStatusCard"></div>
+        <div id="aiProfileReviewResult" class="ai-inline-result" style="display:none;margin-bottom:1.25rem"></div>
+
+        <!-- LINKEDIN SECTION -->
+        <div class="linkedin-section" id="linkedinSection">
+          <div class="li-icon">in</div>
+          <div style="flex:1">
+            <div style="font-weight:700;font-size:.9rem;margin-bottom:.2rem">LinkedIn Integration</div>
+            <div id="linkedinStatus" style="font-size:.8rem;color:var(--muted)">Connect your LinkedIn to auto-import your work history, skills, and profile photo.</div>
+          </div>
+          <div id="linkedinActions"></div>
+        </div>
+
+        <div class="tabs" id="profTabs">
+          <button class="tab active" onclick="profTab(this,'skillsTab')">Skills</button>
+          <button class="tab" onclick="profTab(this,'certsTab')">Certifications</button>
+          <button class="tab" onclick="profTab(this,'portfolioTab')">Portfolio</button>
+          <button class="tab" onclick="profTab(this,'bidsTab')">My Bids <span id="bidsDot" class="notif-dot" style="display:none"></span></button>
+          <button class="tab" onclick="profTab(this,'reviewsTab')">Reviews</button>
+        </div>
+
+        <div id="skillsTab">
+          <div class="two-col">
+            <div>
+              <h3 style="margin-bottom:1rem;font-size:1rem;font-family:'Plus Jakarta Sans',sans-serif">Technical Skills</h3>
+              <div id="skillsList"></div>
+              <button class="btn btn-sm btn-secondary" style="margin-top:.75rem" onclick="showModal('addSkillModal')">+ Add Skill</button>
+            </div>
+            <div>
+              <h3 style="margin-bottom:1rem;font-size:1rem;font-family:'Plus Jakarta Sans',sans-serif">Languages</h3>
+              <div class="lang-items" id="langItems">
+                <div class="lang-item"><span>Spanish</span><span class="tag tag-p">Native</span></div>
+                <div class="lang-item"><span>English</span><span class="tag tag-g">Professional ✓ Validated</span></div>
+                <div class="lang-item"><span>Portuguese</span><span class="tag tag-a">Intermediate</span></div>
+              </div>
+              <h3 style="margin:1.5rem 0 .75rem;font-size:1rem;font-family:'Plus Jakarta Sans',sans-serif">Availability</h3>
+              <div class="avail-toggle">
+                <label class="switch"><input type="checkbox" id="availToggle" checked onchange="toggleAvailability()"><span class="slider"></span></label>
+                <span id="availLabel">Available for new projects</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="certsTab" style="display:none">
+          <div class="grid-2" id="certsList"></div>
+          <button class="btn btn-sm btn-secondary" style="margin-top:.875rem" onclick="showModal('addCertModal')">+ Add Certification</button>
+        </div>
+        <div id="portfolioTab" style="display:none">
+          <div class="grid-2" id="portfolioList"></div>
+          <button class="btn btn-sm btn-secondary" style="margin-top:.875rem" onclick="showModal('addPortfolioModal')">+ Add Project</button>
+        </div>
+        <div id="bidsTab" style="display:none">
+          <div style="display:flex;gap:.4rem;margin-bottom:1rem;flex-wrap:wrap">
+            <button class="fpill active" onclick="filterBids(this,'all')">All</button>
+            <button class="fpill" onclick="filterBids(this,'pending')">Pending</button>
+            <button class="fpill" onclick="filterBids(this,'shortlisted')">Shortlisted</button>
+            <button class="fpill" onclick="filterBids(this,'accepted')">Accepted</button>
+            <button class="fpill" onclick="filterBids(this,'declined')">Declined</button>
+          </div>
+          <div id="bidsList"></div>
+        </div>
+        <div id="reviewsTab" style="display:none"><div id="reviewsList"></div></div>
+      </div>
+
+      <!-- CLIENT PROFILE -->
+      <div id="clientProfile" style="display:none">
+        <div class="profile-header-card">
+          <div class="avatar-xl" id="clientAvatarXL" style="background:linear-gradient(135deg,var(--gold-m),#D97706)"></div>
+          <div class="profile-info" style="flex:1">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+              <div>
+                <div class="tag tag-inv" style="margin-bottom:.5rem">🏢 Verified Company</div>
+                <h1 id="clientName" style="font-size:1.65rem;margin-bottom:.2rem"></h1>
+                <p id="clientCompany" style="color:var(--muted);margin-bottom:.5rem"></p>
+                <div class="tags" id="clientMetaTags"></div>
+              </div>
+              <button class="btn btn-sm btn-outline" onclick="showModal('editClientModal')">✏️ Edit</button>
+            </div>
+            <div class="prof-kpis" id="clientKPIs"></div>
+          </div>
+        </div>
+
+        <div class="tabs" id="clientTabs">
+          <button class="tab active" onclick="clientTab(this,'cDashTab')">Dashboard</button>
+          <button class="tab" onclick="clientTab(this,'cPostTab')">Post Project</button>
+          <button class="tab" onclick="clientTab(this,'cProjectsTab')">My Projects</button>
+          <button class="tab" onclick="clientTab(this,'cBidsTab')">Incoming Bids <span id="inBidDot" class="notif-dot"></span></button>
+          <button class="tab" id="cAITabBtn" onclick="clientTab(this,'cAITab')">✦ AI Tools</button>
+        </div>
+
+        <div id="cDashTab">
+          <div class="dash-metrics" id="clientMetrics"></div>
+          <div class="two-col" style="margin-top:1.5rem">
+            <div>
+              <h3 style="margin-bottom:.875rem;font-size:1rem;font-family:'Plus Jakarta Sans',sans-serif">Recent Activity</h3>
+              <div id="clientActivity"></div>
+            </div>
+            <div>
+              <h3 style="margin-bottom:.875rem;font-size:1rem;font-family:'Plus Jakarta Sans',sans-serif">Quick Actions</h3>
+              <div class="quick-actions">
+                <button class="qa-btn" onclick="clientTab(document.querySelectorAll('#clientTabs .tab')[1],'cPostTab')">📋 Post New Project</button>
+                <button class="qa-btn" onclick="showPage('talent')">👥 Browse Qualified Talent</button>
+                <button class="qa-btn" onclick="clientTab(document.getElementById('cAITabBtn'),'cAITab')">✦ AI Talent Finder</button>
+                <button class="qa-btn" onclick="clientTab(document.querySelectorAll('#clientTabs .tab')[3],'cBidsTab')">📩 Review Bids</button>
+              </div>
+            </div>
+          </div>
+          <!-- Revenue preview for company -->
+          <div style="margin-top:2rem;background:var(--p50);border:1.5px solid var(--border2);border-radius:var(--r-lg);padding:1.4rem">
+            <div style="font-size:.72rem;font-weight:700;color:var(--p600);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.5rem">Agave TechGig Guarantee</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem">
+              <div style="background:var(--surface);border-radius:var(--r);padding:.875rem;border:1.5px solid var(--border)">
+                <div style="font-size:1.2rem;margin-bottom:.3rem">✅</div>
+                <div style="font-size:.82rem;font-weight:700;margin-bottom:.2rem">Pre-qualified only</div>
+                <div style="font-size:.75rem;color:var(--muted)">Every consultant passed our interview</div>
+              </div>
+              <div style="background:var(--surface);border-radius:var(--r);padding:.875rem;border:1.5px solid var(--border)">
+                <div style="font-size:1.2rem;margin-bottom:.3rem">🎯</div>
+                <div style="font-size:.82rem;font-weight:700;margin-bottom:.2rem">Ready to start</div>
+                <div style="font-size:.75rem;color:var(--muted)">No onboarding surprises</div>
+              </div>
+              <div style="background:var(--surface);border-radius:var(--r);padding:.875rem;border:1.5px solid var(--border)">
+                <div style="font-size:1.2rem;margin-bottom:.3rem">💼</div>
+                <div style="font-size:.82rem;font-weight:700;margin-bottom:.2rem">Transparent pricing</div>
+                <div style="font-size:.75rem;color:var(--muted)">12–18% placement fee, no surprises</div>
+              </div>
+              <div style="background:var(--surface);border-radius:var(--r);padding:.875rem;border:1.5px solid var(--border)">
+                <div style="font-size:1.2rem;margin-bottom:.3rem">🛡️</div>
+                <div style="font-size:.82rem;font-weight:700;margin-bottom:.2rem">Post-placement support</div>
+                <div style="font-size:.75rem;color:var(--muted)">We stay involved throughout</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="cPostTab" style="display:none">
+          <div class="post-form">
+            <div class="form-row">
+              <div class="fg"><label>Project Title *</label><input class="fc" id="pTitle" placeholder="e.g. Salesforce CPQ Implementation"></div>
+              <div class="fg"><label>Category *</label>
+                <select class="fc" id="pCat">
+                  <option value="">Select…</option>
+                  <option value="salesforce">Salesforce</option><option value="aws">AWS / Cloud</option>
+                  <option value="ai">AI / ML</option><option value="data">Data Engineering</option>
+                  <option value="fullstack">Full-Stack</option><option value="devops">DevOps</option>
+                  <option value="multistack">Multi-Stack</option>
+                </select>
+              </div>
+            </div>
+            <div class="fg"><label>Description *</label><textarea class="fc" id="pDesc" rows="5" placeholder="Describe requirements, deliverables, tech stack, timeline, and success criteria…"></textarea></div>
+            <div class="form-row">
+              <div class="fg"><label>Budget (USD) *</label><input class="fc" id="pBudget" type="number" placeholder="15000"></div>
+              <div class="fg"><label>Budget Type</label>
+                <select class="fc" id="pBudgetType"><option value="fixed">Fixed Price</option><option value="hourly">Hourly Rate</option><option value="negotiable">Negotiable</option></select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="fg"><label>Duration</label>
+                <select class="fc" id="pDuration"><option>Less than 1 week</option><option>1–2 weeks</option><option>1 month</option><option selected>2–3 months</option><option>4–6 months</option><option>6+ months</option><option>Ongoing / Part-time</option></select>
+              </div>
+              <div class="fg"><label>Experience Level</label>
+                <select class="fc" id="pLevel"><option>Entry-level</option><option selected>Mid-level</option><option>Senior</option><option>Expert / Architect</option></select>
+              </div>
+            </div>
+            <div class="fg"><label>Required Skills</label><input class="fc" id="pSkills" placeholder="e.g. Apex, LWC, CPQ, REST APIs"></div>
+            <div class="form-row">
+              <div class="fg"><label>Location Preference</label>
+                <select class="fc" id="pLocation"><option>Remote — LATAM Timezone</option><option>Remote — Any Timezone</option><option>México</option><option>Colombia</option><option>Argentina</option><option>Any Location</option></select>
+              </div>
+              <div class="fg"><label>Deadline</label><input class="fc" id="pDeadline" type="date"></div>
+            </div>
+            <div class="fg">
+              <label>Required Certifications</label>
+              <div class="cert-checks">
+                <label><input type="checkbox" value="AWS Certified"> AWS Certified</label>
+                <label><input type="checkbox" value="Salesforce Certified"> Salesforce Certified</label>
+                <label><input type="checkbox" value="GCP Certified"> GCP Certified</label>
+                <label><input type="checkbox" value="Azure Certified"> Azure Certified</label>
+                <label><input type="checkbox" value="Databricks Certified"> Databricks Certified</label>
+                <label><input type="checkbox" value="Snowflake Certified"> Snowflake Certified</label>
+              </div>
+            </div>
+            <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-top:.5rem">
+              <button class="btn btn-ai btn-md" onclick="aiEnhanceProjectDesc()" id="aiEnhanceBtn">✦ AI Enhance Description</button>
+              <button class="btn btn-primary btn-lg" onclick="postProject()">🚀 Publish to Agave Network</button>
+            </div>
+            <div id="aiEnhanceResult" class="ai-inline-result" style="display:none;margin-top:.875rem"></div>
+          </div>
+        </div>
+
+        <div id="cProjectsTab" style="display:none"><div id="clientProjectsList"></div></div>
+        <div id="cBidsTab" style="display:none"><div id="incomingBidsList"></div></div>
+
+        <div id="cAITab" style="display:none">
+          <div class="ai-tool-card">
+            <div class="ai-tool-header">
+              <div class="ai-pulse"></div>
+              <div><h3>✦ AI Talent Finder</h3><p>Describe your needs — Claude finds the best pre-qualified consultants from our exclusive network</p></div>
+            </div>
+            <textarea class="fc" id="aiTalentQuery" rows="3" placeholder="e.g. Need a Salesforce CTA with CPQ experience, available LATAM timezone, budget ~$180/hr, starting ASAP"></textarea>
+            <button class="btn btn-ai btn-lg" onclick="runTalentFinder()" id="talentFinderBtn" style="margin-top:.75rem">✦ Find Best Talent</button>
+          </div>
+          <div id="aiTalentResults"></div>
+          <div class="ai-tool-card" style="margin-top:1.25rem">
+            <div class="ai-tool-header">
+              <div class="ai-pulse"></div>
+              <div><h3>✦ AI Project Description Writer</h3><p>Paste a rough idea — Claude writes a professional project description</p></div>
+            </div>
+            <textarea class="fc" id="aiDescInput" rows="3" placeholder="Rough idea: we need someone to migrate our old system to Salesforce, about 200 users, we have 3 months…"></textarea>
+            <button class="btn btn-ai btn-md" onclick="aiGenerateDesc()" id="aiDescBtn" style="margin-top:.6rem">✦ Generate Description</button>
+            <div id="aiDescResult" class="ai-inline-result" style="display:none;margin-top:.875rem"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ MESSAGES PAGE ════════ -->
+  <div class="page" id="messagesPage" style="display:none">
+    <div class="page-header"><div class="container"><h1 id="msgPageH">Messages</h1><p>Direct communication with your matched consultants or clients</p></div></div>
+    <div class="container">
+      <div class="msg-layout">
+        <div class="msg-sidebar" id="msgSidebar"></div>
+        <div class="msg-main" id="msgMain">
+          <div class="msg-empty">
+            <div style="font-size:2.5rem;margin-bottom:.875rem">💬</div>
+            <p id="msgEmptyText" style="font-size:.88rem">Select a conversation to begin</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /appShell -->
+
+<!-- ════════════════════ MODALS ════════════════════ -->
+
+<!-- BID MODAL -->
+<div class="modal-overlay" id="bidModal" style="display:none" onclick="closeModal('bidModal',event)">
+  <div class="modal-box">
+    <div class="modal-hdr"><h3 id="bidModalTitle">Place Your Bid</h3><button class="close-btn" onclick="closeModal('bidModal')">×</button></div>
+    <div id="bidProjectSummary" class="info-box"></div>
+    <div class="fg"><label>Your Bid Amount (USD)</label><input class="fc" id="bidAmount" type="number" placeholder="8500"></div>
+    <div class="fg"><label>Estimated Delivery</label>
+      <select class="fc" id="bidDelivery"><option>Less than 1 week</option><option>1–2 weeks</option><option>1 month</option><option>2 months</option><option>3+ months</option></select>
+    </div>
+    <div class="fg"><label>Cover Letter / Proposal *</label><textarea class="fc" id="bidProposal" rows="5" placeholder="Describe your approach, relevant experience, and why you're the best fit…"></textarea></div>
+    <div class="fg"><label>Work Samples / Portfolio Links (optional)</label><input class="fc" id="bidAttachment" placeholder="Paste URLs to relevant work samples or case studies…"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ai btn-md" onclick="aiPolishProposal()" id="polishBtn">✦ AI Polish Proposal</button>
+      <button class="btn btn-primary btn-md" onclick="submitBid()">Submit Bid →</button>
+    </div>
+    <div id="polishResult" class="ai-inline-result" style="display:none;margin-top:.875rem"></div>
+  </div>
+</div>
+
+<!-- PROJECT DETAIL MODAL -->
+<div class="modal-overlay" id="projectModal" style="display:none" onclick="closeModal('projectModal',event)">
+  <div class="modal-box modal-wide">
+    <div class="modal-hdr"><h3 id="projModalTitle"></h3><button class="close-btn" onclick="closeModal('projectModal')">×</button></div>
+    <div id="projModalBody"></div>
+  </div>
+</div>
+
+<!-- TALENT MODAL -->
+<div class="modal-overlay" id="talentModal" style="display:none" onclick="closeModal('talentModal',event)">
+  <div class="modal-box">
+    <div class="modal-hdr"><h3 id="talentModalTitle"></h3><button class="close-btn" onclick="closeModal('talentModal')">×</button></div>
+    <div id="talentModalBody"></div>
+  </div>
+</div>
+
+<!-- EDIT FREELANCER PROFILE -->
+<div class="modal-overlay" id="editProfileModal" style="display:none" onclick="closeModal('editProfileModal',event)">
+  <div class="modal-box">
+    <div class="modal-hdr"><h3>Edit Profile</h3><button class="close-btn" onclick="closeModal('editProfileModal')">×</button></div>
+    <div class="fg"><label>Full Name</label><input class="fc" id="epName"></div>
+    <div class="fg"><label>Professional Title</label><input class="fc" id="epTitle"></div>
+    <div class="fg"><label>Hourly Rate (USD)</label><input class="fc" type="number" id="epRate"></div>
+    <div class="fg"><label>Country</label>
+      <select class="fc" id="epCountry">
+        <option>🇲🇽 México</option><option>🇨🇴 Colombia</option><option>🇦🇷 Argentina</option>
+        <option>🇧🇷 Brasil</option><option>🇨🇱 Chile</option><option>🇵🇪 Perú</option>
+        <option>🇺🇸 United States</option><option>Other</option>
+      </select>
+    </div>
+    <div class="fg"><label>Bio</label><textarea class="fc" id="epBio" rows="4"></textarea></div>
+    <div class="fg"><label>LinkedIn URL</label><input class="fc" id="epLinkedIn" placeholder="https://linkedin.com/in/yourname"></div>
+    <div class="fg"><label>GitHub URL</label><input class="fc" id="epGithub" placeholder="https://github.com/yourname"></div>
+    <button class="btn btn-primary btn-full btn-lg" onclick="saveFreelancerProfile()">Save Changes</button>
+  </div>
+</div>
+
+<!-- EDIT CLIENT PROFILE -->
+<div class="modal-overlay" id="editClientModal" style="display:none" onclick="closeModal('editClientModal',event)">
+  <div class="modal-box">
+    <div class="modal-hdr"><h3>Edit Company Profile</h3><button class="close-btn" onclick="closeModal('editClientModal')">×</button></div>
+    <div class="fg"><label>Contact Name</label><input class="fc" id="ecName"></div>
+    <div class="fg"><label>Company Name</label><input class="fc" id="ecCompany"></div>
+    <div class="fg"><label>Industry</label><input class="fc" id="ecIndustry" placeholder="e.g. FinTech, Retail, Healthcare"></div>
+    <div class="fg"><label>Company Size</label>
+      <select class="fc" id="ecSize"><option>1–10</option><option>11–50</option><option>51–200</option><option>200+</option></select>
+    </div>
+    <div class="fg"><label>Website</label><input class="fc" id="ecWebsite" placeholder="https://company.com"></div>
+    <button class="btn btn-primary btn-full btn-lg" onclick="saveClientProfile()">Save Changes</button>
+  </div>
+</div>
+
+<!-- ADD SKILL -->
+<div class="modal-overlay" id="addSkillModal" style="display:none" onclick="closeModal('addSkillModal',event)">
+  <div class="modal-box">
+    <div class="modal-hdr"><h3>Add Skill</h3><button class="close-btn" onclick="closeModal('addSkillModal')">×</button></div>
+    <div class="fg"><label>Skill Name</label><input class="fc" id="newSkillName" placeholder="e.g. Snowflake, dbt, Terraform, LangChain"></div>
+    <div class="fg"><label>Category</label>
+      <select class="fc" id="newSkillCat"><option value="salesforce">Salesforce</option><option value="aws">AWS / Cloud</option><option value="ai">AI / ML</option><option value="data">Data Engineering</option><option value="dev">Development</option><option value="other">Other</option></select>
+    </div>
+    <div class="fg"><label>Proficiency — <span id="skillPctLabel">75</span>%</label>
+      <input type="range" id="skillPct" min="20" max="100" value="75" step="1" oninput="document.getElementById('skillPctLabel').textContent=this.value" style="width:100%;margin-top:.4rem;accent-color:var(--p600)">
+    </div>
+    <button class="btn btn-primary btn-full btn-lg" onclick="addSkill()">Add Skill</button>
+  </div>
+</div>
+
+<!-- ADD CERT -->
+<div class="modal-overlay" id="addCertModal" style="display:none" onclick="closeModal('addCertModal',event)">
+  <div class="modal-box">
+    <div class="modal-hdr"><h3>Add Certification</h3><button class="close-btn" onclick="closeModal('addCertModal')">×</button></div>
+    <div class="fg"><label>Certification Name</label><input class="fc" id="newCertName" placeholder="e.g. Salesforce Platform Developer I"></div>
+    <div class="fg"><label>Issuer</label>
+      <select class="fc" id="newCertIssuer"><option>Salesforce</option><option>Amazon (AWS)</option><option>Google Cloud</option><option>Microsoft Azure</option><option>Databricks</option><option>Snowflake</option><option>HashiCorp</option><option>Other</option></select>
+    </div>
+    <div class="form-row">
+      <div class="fg"><label>Issue Date</label><input class="fc" type="month" id="newCertIssued"></div>
+      <div class="fg"><label>Expiry Date</label><input class="fc" type="month" id="newCertExpiry"></div>
+    </div>
+    <div class="fg"><label>Credential URL</label><input class="fc" id="newCertUrl" placeholder="https://…"></div>
+    <button class="btn btn-primary btn-full btn-lg" onclick="addCertification()">Add Certification</button>
+  </div>
+</div>
+
+<!-- ADD PORTFOLIO -->
+<div class="modal-overlay" id="addPortfolioModal" style="display:none" onclick="closeModal('addPortfolioModal',event)">
+  <div class="modal-box">
+    <div class="modal-hdr"><h3>Add Portfolio Project</h3><button class="close-btn" onclick="closeModal('addPortfolioModal')">×</button></div>
+    <div class="fg"><label>Project Title</label><input class="fc" id="portTitle" placeholder="e.g. Enterprise CRM Migration — FinTech USA"></div>
+    <div class="fg"><label>Description</label><textarea class="fc" id="portDesc" rows="3" placeholder="What did you build? What was the impact?"></textarea></div>
+    <div class="form-row">
+      <div class="fg"><label>Category</label>
+        <select class="fc" id="portCat"><option value="salesforce">Salesforce</option><option value="aws">AWS</option><option value="ai">AI/ML</option><option value="data">Data Eng</option><option value="fullstack">Full-Stack</option></select>
+      </div>
+      <div class="fg"><label>Value Delivered (USD)</label><input class="fc" id="portValue" type="number" placeholder="18000"></div>
+    </div>
+    <div class="fg"><label>Skills Used</label><input class="fc" id="portSkills" placeholder="Apex, LWC, CPQ, Integration"></div>
+    <div class="fg"><label>Client / Company</label><input class="fc" id="portClient" placeholder="TechBank USA"></div>
+    <div class="fg"><label>Project URL or Case Study</label><input class="fc" id="portUrl" placeholder="https://…"></div>
+    <button class="btn btn-primary btn-full btn-lg" onclick="addPortfolioItem()">Add to Portfolio</button>
+  </div>
+</div>
+
+<!-- REVIEW BIDS -->
+<div class="modal-overlay" id="reviewBidsModal" style="display:none" onclick="closeModal('reviewBidsModal',event)">
+  <div class="modal-box modal-wide">
+    <div class="modal-hdr"><h3 id="reviewBidsTitle">Project Bids</h3><button class="close-btn" onclick="closeModal('reviewBidsModal')">×</button></div>
+    <div id="reviewBidsBody"></div>
+  </div>
+</div>
+
+<!-- MSG MODAL -->
+<div class="modal-overlay" id="newMsgModal" style="display:none" onclick="closeModal('newMsgModal',event)">
+  <div class="modal-box">
+    <div class="modal-hdr"><h3 id="newMsgTitle">Send Message</h3><button class="close-btn" onclick="closeModal('newMsgModal')">×</button></div>
+    <div class="fg"><label>Message</label><textarea class="fc" id="newMsgText" rows="4" placeholder="Write your message…"></textarea></div>
+    <button class="btn btn-primary btn-full btn-lg" onclick="sendMsg()">Send Message</button>
+  </div>
+</div>
+
+<!-- LINKEDIN IMPORT MODAL -->
+<div class="modal-overlay" id="linkedinModal" style="display:none" onclick="closeModal('linkedinModal',event)">
+  <div class="modal-box">
+    <div class="modal-hdr"><h3>LinkedIn Integration</h3><button class="close-btn" onclick="closeModal('linkedinModal')">×</button></div>
+    <div style="text-align:center;padding:1rem 0 .5rem">
+      <div class="li-icon" style="margin:0 auto .875rem;width:60px;height:60px;border-radius:14px;font-size:1.8rem">in</div>
+      <h3 style="font-size:1.1rem;margin-bottom:.5rem">Connect LinkedIn</h3>
+      <p style="font-size:.84rem;color:var(--muted);line-height:1.65;margin-bottom:1.25rem">Auto-import your work history, education, skills, and certifications. Your LinkedIn data enriches your Agave TechGig profile and builds trust with companies.</p>
+    </div>
+    <div style="background:var(--p50);border:1.5px solid var(--border2);border-radius:var(--r);padding:1rem;margin-bottom:1.25rem">
+      <div style="font-size:.8rem;font-weight:700;margin-bottom:.5rem;color:var(--p800)">What gets imported:</div>
+      <div style="font-size:.8rem;color:var(--muted);line-height:1.7">
+        ✓ Work experience and companies<br>
+        ✓ Education and degrees<br>
+        ✓ LinkedIn Skills endorsements<br>
+        ✓ Certifications and licenses<br>
+        ✓ Profile headline and bio
+      </div>
+    </div>
+    <div class="fg"><label>LinkedIn Profile URL</label><input class="fc" id="liUrl" placeholder="https://linkedin.com/in/yourprofile"></div>
+    <div class="fg"><label>Your Name on LinkedIn</label><input class="fc" id="liName" placeholder="As it appears on LinkedIn"></div>
+    <button class="btn btn-linkedin btn-full btn-lg" onclick="connectLinkedIn()">
+      <span style="font-size:1rem;font-weight:900">in</span> Connect LinkedIn & Import Profile
+    </button>
+    <p style="font-size:.72rem;color:var(--muted);text-align:center;margin-top:.75rem">We use AI to parse your public profile. No passwords required.</p>
+  </div>
+</div>
+
+<div id="toastContainer"></div>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
